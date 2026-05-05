@@ -2,15 +2,15 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Loader2, ArrowRight, ArrowLeft } from "lucide-react"
+import { useAuth } from "@/contexts/AuthContext"
 
 export default function SignupPage() {
-    const router = useRouter()
+    const { signup } = useAuth();
     const [step, setStep] = useState(1)
     const [formData, setFormData] = useState({
         name: "",
@@ -47,7 +47,6 @@ export default function SignupPage() {
         setError("")
 
         try {
-            // Prepare data for backend
             const signupData = {
                 name: formData.name,
                 email: formData.email,
@@ -57,32 +56,12 @@ export default function SignupPage() {
                 course: formData.course,
                 interests: formData.interests,
                 hobbies: formData.hobbies,
-                resumeText: formData.resume ? formData.resume.name : '', // For now, just send filename
+                resumeText: formData.resume ? formData.resume.name : '',
             }
 
-            const response = await fetch('http://localhost:5000/api/auth/signup', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(signupData),
-            })
-
-            const data = await response.json()
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Signup failed')
-            }
-
-            // Store token in localStorage
-            localStorage.setItem('token', data.token)
-            localStorage.setItem('user', JSON.stringify(data.user))
-
-            // Redirect to dashboard
-            router.push('/dashboard')
+            await signup(signupData);
         } catch (err: any) {
             setError(err.message || 'Failed to create account. Please try again.')
-            console.error('Signup error:', err)
         } finally {
             setIsLoading(false)
         }

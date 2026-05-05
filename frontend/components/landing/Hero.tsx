@@ -25,14 +25,14 @@ export default function Hero() {
                         </div>
 
                         <h1 className="text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-[1.1]">
-                            Ace Your Next Interview with <br />
-                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">AI-Powered Practice</span>
+                            Master Your Interview with <br />
+                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-blue-600">AI-Powered Preparation</span>
                         </h1>
 
                         <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                            Transform your interview preparation with real-time AI feedback. 
-                            Practice with voice-based interviews, get instant evaluations, and 
-                            improve your performance with personalized insights.
+                            Transform your interview preparation with personalized learning paths, 
+                            AI-generated practice tests, and detailed performance analytics. 
+                            Study smarter, test yourself, and track your progress to interview success.
                         </p>
 
                         <div className="flex flex-wrap items-center gap-4">

@@ -9,7 +9,16 @@ const userSchema = new mongoose.Schema({
     course: { type: String },
     interests: { type: [String] },
     hobbies: { type: [String] },
-    resumeText: { type: String }, // Parsed text from resume
+    resumeText: { type: String },
+    
+    // New fields for preparation platform
+    targetRole: { type: String },
+    skillLevel: { type: String, enum: ['Beginner', 'Intermediate', 'Advanced'], default: 'Beginner' },
+    targetCompany: { type: String },
+    availableHoursPerWeek: { type: Number, default: 10 },
+    interviewDate: { type: Date },
+    strengths: { type: [String], default: [] },
+    weaknesses: { type: [String], default: [] },
 }, { timestamps: true });
 
 export default mongoose.model('User', userSchema);

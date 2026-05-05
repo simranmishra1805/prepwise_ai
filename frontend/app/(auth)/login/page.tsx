@@ -2,14 +2,14 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Loader2 } from "lucide-react"
+import { useAuth } from "@/contexts/AuthContext"
 
 export default function LoginPage() {
-    const router = useRouter()
+    const { login } = useAuth();
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -20,7 +20,7 @@ export default function LoginPage() {
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target
         setFormData((prev) => ({ ...prev, [name]: value }))
-        setError("") // Clear error when user types
+        setError("")
     }
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -29,29 +29,9 @@ export default function LoginPage() {
         setError("")
 
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            })
-
-            const data = await response.json()
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Login failed')
-            }
-
-            // Store token in localStorage
-            localStorage.setItem('token', data.token)
-            localStorage.setItem('user', JSON.stringify(data.user))
-
-            // Redirect to dashboard
-            router.push('/dashboard')
+            await login(formData.email, formData.password);
         } catch (err: any) {
             setError(err.message || 'Failed to login. Please try again.')
-            console.error('Login error:', err)
         } finally {
             setIsLoading(false)
         }

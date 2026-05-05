@@ -1,401 +1,527 @@
-# 🎯 Prepwise AI - Smart Interview Preparation Platform
+# Prepwise AI - Interview Preparation Platform
 
-> An AI-powered interview preparation platform that simulates real interview scenarios, evaluates responses, and provides structured feedback to help candidates ace their interviews.
+> AI-powered interview preparation platform with personalized learning paths, practice tests, and performance analytics.
 
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-success)]()
-[![Node](https://img.shields.io/badge/Node.js-18+-green)]()
-[![Next.js](https://img.shields.io/badge/Next.js-16-black)]()
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green)]()
-[![AI](https://img.shields.io/badge/AI-Mixtral-purple)]()
-
----
-
-## � Table of Contents
-
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Installation & Setup](#installation--setup)
-- [Running the Application](#running-the-application)
-- [API Documentation](#api-documentation)
-- [Evaluation System](#evaluation-system)
-- [Deployment Guide](#deployment-guide)
-- [Project Status](#project-status)
-
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-green.svg)](https://www.mongodb.com/cloud/atlas)
 
 ## 🎯 Overview
 
-Prepwise AI uses advanced AI models to conduct realistic interview sessions, analyze candidate responses across multiple dimensions, and provide actionable feedback for improvement. The platform supports multiple roles, domains, and difficulty levels to create personalized interview experiences.
+Prepwise AI is a comprehensive interview preparation platform that helps candidates prepare for technical interviews through:
 
-**Status**: ✅ Fully Implemented and Production Ready
+- **AI-Generated Syllabus** - Personalized learning paths tailored to your target role and skill level
+- **Practice Tests** - AI-generated multiple-choice questions with instant scoring and detailed explanations
+- **Progress Tracking** - Monitor your readiness score, study streak, and performance across topics
+- **Performance Analytics** - Identify weak areas, track improvements, and get personalized recommendations
 
----
+## ✨ Features
 
-## ✨ Key Features
+### 🎓 Personalized Learning
+- AI generates custom syllabus based on role, skill level, and background
+- Structured topics with difficulty levels, estimated hours, and prerequisites
+- Curated learning resources (articles, videos, documentation, courses)
+- Track topic status (not-started, in-progress, completed)
 
-### 1. Interview Session Generator
-- Select from 6 professional roles (Software Engineer, Frontend/Backend Developer, Data Scientist, Product Manager, HR)
-- Choose domain specialization (Web Development, Mobile, ML, Cloud, DevOps, Data Engineering)
-- Three difficulty levels (Easy, Medium, Hard)
-- AI generates role-specific, contextual questions
+### 📝 Practice Tests
+- Generate unlimited AI-powered practice tests on any topic
+- Multiple-choice questions with 4 options
+- Instant scoring and detailed explanations
+- Test history and performance tracking
+- Configurable difficulty levels (Beginner, Intermediate, Advanced)
 
-### 2. Multi-Modal Answer Input
-- Voice-based answers with real-time speech-to-text
-- Text-based input option
-- Live transcript display
-- Smooth voice recognition with Web Speech API
+### 📊 Analytics & Insights
+- **Readiness Score** - Overall preparation level (0-100%)
+- **Study Streak** - Track consecutive days of study
+- **Weak Areas** - Topics scoring below 60%
+- **Strong Areas** - Topics scoring above 80%
+- **Score Trends** - Visualize performance over time
+- **Personalized Recommendations** - AI-powered suggestions for improvement
 
-### 3. AI Evaluation Engine
-Each response is evaluated across 4 key dimensions:
-
-| Dimension | Description | Weight |
-|-----------|-------------|--------|
-| **Keyword Relevance** | Matching role-specific technical keywords | 30% |
-| **Clarity** | Sentence structure and readability | 25% |
-| **Confidence** | Filler words detection and speech patterns | 25% |
-| **Structure** | Logical flow and STAR method adherence | 20% |
-
-### 4. Real-Time Feedback Dashboard
-- Overall score (0-100)
-- Individual dimension scores with color coding
-- Strengths and weaknesses breakdown
-- Constructive feedback and suggestions
-- Suggested answer improvements
-
-### 5. Session History & Progress Tracking
-- Complete interview session storage
-- Historical performance data
-- Progress trends and improvement metrics
-- Detailed session replay capability
-
-### 6. User Authentication
-- JWT-based authentication system
-- Secure password hashing with bcryptjs
-- User registration and login
-- Session persistence
-
----
+### 🔐 Security & Authentication
+- JWT-based authentication
+- Secure password hashing with bcrypt
+- Protected API routes
+- Rate limiting to prevent abuse
+- Input validation and sanitization
 
 ## 🛠️ Tech Stack
-
-### Frontend
-- **Framework**: Next.js 16 (React 19)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS 4
-- **UI Components**: Radix UI, Lucide Icons
-- **Animations**: Framer Motion
-- **Speech**: Web Speech API
-- **State Management**: React Hooks
 
 ### Backend
 - **Runtime**: Node.js 18+
 - **Framework**: Express.js
 - **Language**: TypeScript
-- **Database**: MongoDB with Mongoose
-- **Authentication**: JWT (JSON Web Tokens)
-- **Password Hashing**: bcryptjs
-- **API Format**: RESTful JSON
-
-### AI/ML
-- **AI Provider**: OpenRouter API
-- **Model**: Nous Hermes 2 Mixtral (`nousresearch/nous-hermes-2-mixtral`)
-- **NLP Engine**: Custom evaluation engine
-- **Speech**: Browser-native speech synthesis and recognition
-
-### DevOps & Deployment
-- **Frontend Hosting**: Vercel
-- **Backend Hosting**: Railway / Heroku
 - **Database**: MongoDB Atlas
-- **Environment Management**: .env files
+- **AI**: OpenRouter API (DeepSeek model)
+- **Authentication**: JWT (jsonwebtoken)
+- **Security**: bcrypt, express-rate-limit, express-validator
 
----
+### Frontend
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Animations**: Framer Motion
+- **State Management**: React Context API
 
-## 🏗️ Architecture
-
-### High-Level System Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    USER INTERFACE                           │
-│              (Next.js 16 + React 19 + Tailwind)             │
-├─────────────────────────────────────────────────────────────┤
-│  Landing │ Auth  │ Dashboard │ Interview │ History         │
-└────────────────┬──────────────────────────────────────────┘
-                 │ HTTP/REST
-                 ▼
-┌─────────────────────────────────────────────────────────────┐
-│              BACKEND API LAYER                              │
-│           (Express.js + TypeScript)                         │
-├─────────────────────────────────────────────────────────────┤
-│  Auth Routes │ AI Routes │ User Routes                      │
-│  ├ /signup   │ ├ /start  │ ├ /history                      │
-│  └ /login    │ ├ /chat   │ └ /details                      │
-│              │ ├ /end    │                                  │
-│              │ └ /history│                                  │
-└────────┬──────┬──────────┬─────────────────────────────────┘
-         │      │          │
-         ▼      ▼          ▼
-   ┌──────────────────────────────────┐
-   │   BUSINESS LOGIC LAYER           │
-   ├──────────────────────────────────┤
-   │ • Evaluation Engine (NLP)        │
-   │ • Session Management            │
-   │ • Keyword Matching              │
-   │ • Scoring Algorithm             │
-   └──────────────┬───────────────────┘
-         ┌────────┼────────┐
-         ▼        ▼        ▼
-    ┌───────┐ ┌─────────┐ ┌──────┐
-    │MongoDB│ │OpenRoute│ │ JWT  │
-    │ Atlas │ │ API     │ │ Auth │
-    └───────┘ └─────────┘ └──────┘
-```
-
-### Data Flow - Interview Session
+## 📁 Project Structure
 
 ```
-1. User selects role/domain/difficulty
-   ↓
-2. POST /api/ai/start → Backend
-   ↓
-3. Backend → OpenRouter API → Generate Question
-   ↓
-4. Question saved to MongoDB session
-   ↓
-5. Backend → Frontend: Display Question
-   ↓
-6. User speaks/types answer
-   ↓
-7. POST /api/ai/chat → Backend
-   ↓
-8. Backend → Evaluation Engine (analyze answer)
-   ↓
-9. Backend → OpenRouter API (get feedback + next question)
-   ↓
-10. Save evaluation scores to MongoDB
-    ↓
-11. Backend → Frontend: Display Evaluation + Next Question
-    ↓
-12. REPEAT steps 6-11 for 3-5 questions
-    ↓
-13. User ends interview
-    ↓
-14. POST /api/ai/end → Backend
-    ↓
-15. Calculate overall score
-    ↓
-16. Redirect to dashboard with results
+prepwise_ai/
+├── backend/
+│   ├── controllers/       # Request handlers
+│   │   ├── authController.ts
+│   │   ├── syllabusController.ts
+│   │   ├── testController.ts
+│   │   └── progressController.ts
+│   ├── middleware/        # Express middleware
+│   │   ├── auth.ts
+│   │   ├── validation.ts
+│   │   ├── rateLimiter.ts
+│   │   └── errorHandler.ts
+│   ├── models/           # MongoDB schemas
+│   │   ├── User.ts
+│   │   ├── Syllabus.ts
+│   │   ├── Test.ts
+│   │   └── Progress.ts
+│   ├── routes/           # API routes
+│   │   ├── auth.ts
+│   │   ├── syllabus.ts
+│   │   ├── test.ts
+│   │   └── progress.ts
+│   ├── server.ts         # Express app entry
+│   └── package.json
+│
+├── frontend/
+│   ├── app/              # Next.js pages
+│   │   ├── (auth)/       # Auth pages (login, signup)
+│   │   ├── dashboard/    # Main dashboard
+│   │   ├── syllabus/     # Learning syllabus
+│   │   ├── test/         # Practice tests
+│   │   └── analytics/    # Performance analytics
+│   ├── components/       # React components
+│   │   ├── landing/      # Landing page components
+│   │   └── ui/           # Reusable UI components
+│   ├── contexts/         # React contexts
+│   │   └── AuthContext.tsx
+│   ├── lib/              # Utilities
+│   │   ├── api.ts        # API client
+│   │   └── utils.ts
+│   └── package.json
+│
+└── README.md
 ```
 
----
+## 🚀 Getting Started
 
-## 📋 Prerequisites
+### Prerequisites
 
-- Node.js 18+ and npm
-- MongoDB (local or Atlas)
-- Modern browser with Web Speech API support (Chrome/Edge recommended)
-- OpenRouter API key (provided)
+- Node.js 18 or higher
+- MongoDB Atlas account
+- OpenRouter API key
 
----
+### Installation
 
-## 🚀 Installation & Setup
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/prepwise-ai.git
+   cd prepwise-ai
+   ```
 
-### 1. Clone the Repository
-```bash
-git clone <repository-url>
-cd prepwise-ai
+2. **Install backend dependencies**
+   ```bash
+   cd backend
+   npm install
+   ```
+
+3. **Install frontend dependencies**
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+
+### Configuration
+
+#### Backend Environment Variables
+
+Create `backend/.env`:
+
+```env
+# Server
+PORT=5000
+NODE_ENV=development
+
+# Database
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/prepwise-ai
+
+# JWT
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+JWT_EXPIRES_IN=7d
+
+# AI
+OPENROUTER_API_KEY=your-openrouter-api-key
+OPENROUTER_MODEL=deepseek/deepseek-chat-v3-0324
+
+# CORS
+FRONTEND_URL=http://localhost:3000
 ```
 
-### 2. Backend Setup
+#### Frontend Environment Variables
+
+Create `frontend/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+### Running the Application
+
+#### Development Mode
+
+**Terminal 1 - Backend:**
 ```bash
 cd backend
-npm install
-```
-
-Create `.env` file in backend directory:
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/prepwise-ai
-JWT_SECRET=your_jwt_secret_key_here
-OPENROUTER_API_KEY=your_openrouter_api_key_here
-OPENROUTER_MODEL=nousresearch/nous-hermes-2-mixtral
-```
-
-### 3. Frontend Setup
-```bash
-cd frontend
-npm install
-```
-
-### 4. Start MongoDB
-```bash
-# If using local MongoDB
-mongod
-```
-
-### 5. Run the Application
-
-**Backend** (in backend directory):
-```bash
 npm run dev
 ```
 Server runs on `http://localhost:5000`
 
-**Frontend** (in frontend directory):
+**Terminal 2 - Frontend:**
 ```bash
+cd frontend
 npm run dev
 ```
-Application runs on `http://localhost:3000`
+App runs on `http://localhost:3000`
 
-## 📱 Usage Guide
+#### Production Build
 
-### Starting an Interview
-
-1. **Sign Up/Login**: Create an account or login to existing account
-2. **Dashboard**: Navigate to your personalized dashboard
-3. **Setup Interview**: Click "Start New Interview"
-   - Select your target role
-   - Choose domain/specialization
-   - Pick difficulty level
-4. **Begin Session**: AI interviewer introduces and asks first question
-5. **Answer Questions**: 
-   - Click microphone icon to speak
-   - Your speech is transcribed in real-time
-   - Click send button to submit answer
-6. **Receive Feedback**: 
-   - Instant evaluation across 4 dimensions
-   - View strengths and improvement areas
-   - Get suggested answer enhancements
-7. **Continue**: AI asks follow-up questions based on your performance
-8. **End Session**: Complete interview and view overall performance
-
-### Evaluation Metrics Explained
-
-- **80-100**: Excellent - Strong answer with great structure and keywords
-- **60-79**: Good - Solid answer with room for improvement
-- **40-59**: Fair - Basic answer, needs more detail and structure
-- **0-39**: Needs Work - Significant improvement required
-
-## 🏗️ Project Structure
-
-```
-prepwise-ai/
-├── backend/
-│   ├── controllers/
-│   │   ├── aiController.ts       # AI interview logic
-│   │   └── authController.ts     # Authentication
-│   ├── models/
-│   │   ├── User.ts               # User schema
-│   │   └── InterviewSession.ts   # Session schema
-│   ├── routes/
-│   │   ├── ai.ts                 # AI endpoints
-│   │   └── auth.ts               # Auth endpoints
-│   ├── utils/
-│   │   └── evaluationEngine.ts   # NLP evaluation logic
-│   ├── server.ts                 # Express server
-│   └── .env                      # Environment variables
-│
-├── frontend/
-│   ├── app/
-│   │   ├── (auth)/
-│   │   │   ├── login/            # Login page
-│   │   │   └── signup/           # Signup page
-│   │   ├── dashboard/            # User dashboard
-│   │   ├── interview/
-│   │   │   ├── setup/            # Interview configuration
-│   │   │   └── page.tsx          # Interview session
-│   │   ├── layout.tsx            # Root layout
-│   │   └── page.tsx              # Landing page
-│   ├── components/
-│   │   ├── landing/              # Landing page components
-│   │   └── ui/                   # Reusable UI components
-│   └── lib/
-│       └── utils.ts              # Utility functions
-│
-└── README.md                     # This file
+**Backend:**
+```bash
+cd backend
+npm run build
+npm start
 ```
 
-## 🔌 API Endpoints
+**Frontend:**
+```bash
+cd frontend
+npm run build
+npm start
+```
+
+## 📖 API Documentation
 
 ### Authentication
-- `POST /api/auth/signup` - Create new user account
-- `POST /api/auth/login` - Login existing user
 
-### Interview
-- `POST /api/ai/start` - Start new interview session
-- `POST /api/ai/chat` - Submit answer and get next question
-- `POST /api/ai/end` - Complete interview session
-- `GET /api/ai/history/:userId` - Get user's interview history
-- `GET /api/ai/session/:sessionId` - Get specific session details
+#### Sign Up
+```http
+POST /api/auth/signup
+Content-Type: application/json
 
-## 🎓 Evaluation Algorithm
+{
+  "email": "user@example.com",
+  "password": "SecurePass123!",
+  "name": "John Doe",
+  "profession": "Software Engineer",
+  "interests": ["JavaScript", "React"]
+}
+```
 
-The evaluation engine uses a multi-factor scoring system:
+#### Login
+```http
+POST /api/auth/login
+Content-Type: application/json
 
-1. **Keyword Relevance**: Matches answer against role-specific keyword database
-2. **Clarity Score**: Analyzes sentence length, structure, and readability
-3. **Confidence Detection**: Identifies filler words (um, uh, like, etc.)
-4. **Structure Analysis**: Checks for STAR method indicators and logical flow
-5. **Weighted Scoring**: Combines all factors with predefined weights
+{
+  "email": "user@example.com",
+  "password": "SecurePass123!"
+}
+```
+
+#### Get Profile
+```http
+GET /api/auth/profile
+Authorization: Bearer <token>
+```
+
+### Syllabus
+
+#### Generate Syllabus
+```http
+POST /api/syllabus/generate
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "role": "Software Engineer",
+  "skillLevel": "intermediate"
+}
+```
+
+#### Get Syllabi
+```http
+GET /api/syllabus
+Authorization: Bearer <token>
+```
+
+#### Update Topic Status
+```http
+PUT /api/syllabus/topic-status
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "syllabusId": "syllabus_id",
+  "topicName": "Data Structures",
+  "status": "completed"
+}
+```
+
+### Tests
+
+#### Generate Test
+```http
+POST /api/test/generate
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "topic": "Data Structures",
+  "difficulty": "intermediate",
+  "questionCount": 10
+}
+```
+
+#### Submit Test
+```http
+POST /api/test/submit
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "testId": "test_id",
+  "answers": [0, 1, 2, 0, 3, 1, 2, 0, 1, 3],
+  "timeSpent": 600
+}
+```
+
+#### Get Tests
+```http
+GET /api/test
+Authorization: Bearer <token>
+```
+
+#### Get Test Details
+```http
+GET /api/test/:testId
+Authorization: Bearer <token>
+```
+
+### Progress
+
+#### Get Progress
+```http
+GET /api/progress
+Authorization: Bearer <token>
+```
+
+#### Get Analytics
+```http
+GET /api/progress/analytics
+Authorization: Bearer <token>
+```
+
+#### Mark Topic Complete
+```http
+POST /api/progress/topic-complete
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "topic": "Data Structures"
+}
+```
+
+#### Start Topic
+```http
+POST /api/progress/topic-start
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "topic": "Algorithms"
+}
+```
+
+## 🎨 User Interface
+
+### Landing Page
+- Hero section with value proposition
+- Feature highlights
+- How it works section
+- Social proof
+
+### Dashboard
+- Readiness score display
+- Quick stats (average score, tests completed, study streak)
+- Weak and strong areas
+- Personalized recommendations
+- Quick action buttons
+
+### Syllabus Page
+- AI-generated learning path
+- Topic cards with details
+- Progress tracking (Start/Complete buttons)
+- Learning resources with links
+
+### Test Page
+- Test generation form
+- Interactive question interface
+- Real-time answer selection
+- Results page with detailed feedback
+- Test history
+
+### Analytics Page
+- Overview statistics
+- Recent test performance
+- Topic-wise scores
+- Weak/strong area identification
+- Score trend visualization
+- Personalized recommendations
 
 ## 🔒 Security Features
 
-- JWT-based authentication
-- Password hashing with bcryptjs
-- Secure API key handling
-- CORS protection
-- Input validation and sanitization
+- **Authentication**: JWT-based with secure token storage
+- **Password Security**: Bcrypt hashing with salt rounds
+- **Rate Limiting**: Prevents brute force attacks
+- **Input Validation**: Express-validator for request validation
+- **Error Handling**: Centralized error handling middleware
+- **CORS**: Configured for specific origins
+- **Environment Variables**: Sensitive data in .env files
 
-## 🚧 Future Enhancements
+## 🧪 Testing
 
-- [ ] Video-based interview simulation with facial expression analysis
-- [ ] Resume-based question personalization
-- [ ] Multi-language support (Spanish, French, German, etc.)
-- [ ] Peer-to-peer mock interview matching
-- [ ] Recruiter dashboard with candidate analytics
-- [ ] Mobile app (React Native)
-- [ ] Advanced NLP with sentiment analysis
-- [ ] Industry-specific interview templates
-- [ ] Integration with job boards
+### Manual Testing Checklist
 
-## 📊 Success Metrics
+- [ ] User signup and login
+- [ ] Generate syllabus for different roles
+- [ ] Mark topics as in-progress/completed
+- [ ] Generate practice tests
+- [ ] Submit test answers
+- [ ] View test results with explanations
+- [ ] Check analytics page
+- [ ] Verify dashboard updates
+- [ ] Test navigation between pages
+- [ ] Verify logout functionality
 
-- Average session completion rate: Target 85%+
-- User improvement score across attempts: Target 15%+ improvement
-- Feedback usefulness rating: Target 4.5/5
-- Response evaluation latency: Target <3 seconds
+### Test User Flow
+
+1. **Sign Up** → Create account with email/password
+2. **Generate Syllabus** → Enter role and skill level
+3. **Study Topics** → Mark topics as in-progress/completed
+4. **Take Test** → Generate and complete practice test
+5. **View Results** → See score, correct answers, explanations
+6. **Check Analytics** → Review readiness score and recommendations
+7. **Dashboard** → See overall progress and next steps
+
+## 📈 Performance Metrics
+
+### Readiness Score Calculation
+```
+Readiness Score = (Average Test Score × 0.5) + 
+                  (Topics Completed × 0.3) + 
+                  (Tests Completed × 0.2)
+```
+
+### Weak/Strong Area Identification
+- **Weak Areas**: Topics with average score < 60%
+- **Strong Areas**: Topics with average score ≥ 80%
+
+## 🚢 Deployment
+
+### Backend Deployment (Railway/Render/AWS)
+
+1. Set environment variables
+2. Build the application: `npm run build`
+3. Start the server: `npm start`
+4. Configure MongoDB Atlas IP whitelist
+
+### Frontend Deployment (Vercel/Netlify)
+
+1. Connect GitHub repository
+2. Set environment variables
+3. Deploy with automatic builds
+4. Configure custom domain (optional)
+
+### Environment Variables for Production
+
+**Backend:**
+- Update `JWT_SECRET` to a strong random value
+- Set `NODE_ENV=production`
+- Configure production MongoDB URI
+- Update `FRONTEND_URL` to production domain
+
+**Frontend:**
+- Update `NEXT_PUBLIC_API_URL` to production backend URL
 
 ## 🤝 Contributing
 
 Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'Add amazing feature'`
+4. Push to the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-## 📄 License
+### Coding Standards
 
-This project is licensed under the MIT License.
+- Use TypeScript for type safety
+- Follow ESLint configuration
+- Write meaningful commit messages
+- Add comments for complex logic
+- Update documentation for new features
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👥 Authors
+
+- **Your Name** - *Initial work* - [YourGitHub](https://github.com/yourusername)
 
 ## 🙏 Acknowledgments
 
-- OpenRouter for AI API access
-- Nous Research for the Hermes 2 Mixtral model
-- Radix UI for accessible component primitives
-- Vercel for Next.js framework
+- OpenRouter for AI API
+- MongoDB Atlas for database hosting
+- Vercel for frontend hosting
+- shadcn/ui for beautiful components
+- The open-source community
 
 ## 📞 Support
 
-For issues, questions, or suggestions:
-- Open an issue on GitHub
-- Contact: support@prepwise-ai.com
+For support, email support@prepwise.ai or open an issue on GitHub.
+
+## 🗺️ Roadmap
+
+### Upcoming Features
+- [ ] Spaced repetition system
+- [ ] Mock interview simulator
+- [ ] Video tutorial integration
+- [ ] Flashcard system
+- [ ] Mobile app (React Native)
+- [ ] Social features (share progress)
+- [ ] Company-specific preparation
+- [ ] Premium features
+- [ ] Interview scheduling
+- [ ] Peer comparison
+
+## 📊 Project Status
+
+**Version**: 2.0.0  
+**Status**: ✅ Production Ready  
+**Last Updated**: May 2026
 
 ---
 
-**Built with ❤️ for aspiring professionals worldwide**
-
-*Prepwise AI - Your AI Interview Coach*
+**Built with ❤️ by the Prepwise AI Team**

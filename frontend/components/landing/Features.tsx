@@ -6,39 +6,39 @@ import Link from "next/link";
 
 const features = [
     {
-        title: "AI-Powered Interviews",
-        description: "Practice with realistic AI-generated questions tailored to your role and experience level.",
+        title: "AI-Generated Syllabus",
+        description: "Get a personalized learning path tailored to your target role, skill level, and background.",
         icon: Brain,
         color: "bg-green-100 text-green-600",
     },
     {
-        title: "Real-Time Evaluation",
-        description: "Get instant feedback on clarity, confidence, keywords, and structure with detailed scoring.",
-        icon: TrendingUp,
+        title: "Practice Tests",
+        description: "Take AI-generated tests on any topic with instant scoring and detailed explanations.",
+        icon: Target,
         color: "bg-blue-100 text-blue-600",
     },
     {
-        title: "Voice-Based Practice",
-        description: "Speak your answers naturally with speech-to-text technology for authentic interview simulation.",
-        icon: Mic,
+        title: "Progress Tracking",
+        description: "Monitor your readiness score, study streak, and performance across all topics.",
+        icon: TrendingUp,
         color: "bg-emerald-100 text-emerald-600",
     },
     {
-        title: "Personalized Feedback",
-        description: "Receive actionable insights on your strengths and areas for improvement after each answer.",
+        title: "Performance Analytics",
+        description: "Identify weak areas and strong topics with detailed analytics and score trends.",
         icon: MessageSquare,
         color: "bg-cyan-100 text-cyan-600",
     },
     {
-        title: "Progress Tracking",
-        description: "Monitor your improvement over time with detailed session history and performance analytics.",
+        title: "Personalized Recommendations",
+        description: "Get AI-powered suggestions on what to study next based on your performance.",
         icon: Award,
         color: "bg-teal-100 text-teal-600",
     },
     {
-        title: "Role-Specific Questions",
-        description: "Choose from 6 professional roles and get questions relevant to your target position.",
-        icon: Target,
+        title: "Topic-wise Learning",
+        description: "Study structured topics with key points, resources, and estimated learning hours.",
+        icon: Mic,
         color: "bg-sky-100 text-sky-600",
     },
 ];
@@ -105,10 +105,10 @@ export default function Features() {
 
                     <div className="grid md:grid-cols-4 gap-8">
                         {[
-                            { step: "1", title: "Choose Your Role", desc: "Select from Software Engineer, Product Manager, and more" },
-                            { step: "2", title: "Start Interview", desc: "AI asks relevant questions based on your selection" },
-                            { step: "3", title: "Answer & Get Feedback", desc: "Speak naturally and receive instant evaluation" },
-                            { step: "4", title: "Track Progress", desc: "Review your performance and improve over time" }
+                            { step: "1", title: "Generate Syllabus", desc: "AI creates a personalized learning path for your target role" },
+                            { step: "2", title: "Study Topics", desc: "Learn with structured content, key points, and resources" },
+                            { step: "3", title: "Take Practice Tests", desc: "Test your knowledge with AI-generated questions" },
+                            { step: "4", title: "Track Progress", desc: "Monitor your readiness score and improve weak areas" }
                         ].map((item, idx) => (
                             <motion.div
                                 key={item.step}
